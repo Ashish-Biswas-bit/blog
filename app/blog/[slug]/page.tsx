@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props) {
   }
 
   return {
-    title: post.title,
+    title: `${post.title} — The Chronicle`,
     description: post.excerpt,
   }
 }
@@ -42,115 +42,119 @@ export default function BlogPostPage({ params }: Props) {
     notFound()
   }
 
-  // After notFound(), TypeScript doesn't know the code stops, so we assert post is defined
   const postData = post!
 
   return (
     <>
       <ReadingProgress />
-      <article className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        {/* Breadcrumb */}
-        <nav className="mb-8">
-          <ol className="flex items-center space-x-2 text-sm text-gray-500">
-            <li>
-              <Link href="/" className="hover:text-blue-600 transition-colors">
-                Home
-              </Link>
-            </li>
-            <li>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </li>
-            <li>
-              <Link href="/blog" className="hover:text-blue-600 transition-colors">
-                Blog
-              </Link>
-            </li>
-            <li>
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </li>
-            <li className="text-gray-700 font-medium truncate">
+      <article className="min-h-screen">
+        <div className="container-tight px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          {/* Breadcrumb */}
+          <nav className="mb-10 animate-fade-in-down">
+            <ol className="flex items-center gap-2 text-sm text-ink-400">
+              <li>
+                <Link href="/" className="hover:text-clay-600 transition-colors duration-200 link-underline">
+                  Home
+                </Link>
+              </li>
+              <li className="text-ink-300">/</li>
+              <li>
+                <Link href="/blog" className="hover:text-clay-600 transition-colors duration-200 link-underline">
+                  Articles
+                </Link>
+              </li>
+              <li className="text-ink-300">/</li>
+              <li className="text-ink-600 font-medium truncate max-w-[200px]">
+                {postData.title}
+              </li>
+            </ol>
+          </nav>
+
+          {/* Post Header */}
+          <header className="mb-12 animate-fade-in-up">
+            <div className="flex flex-wrap items-center gap-3 mb-5">
+              <span className="badge-clay press-effect">
+                {postData.category}
+              </span>
+              <span className="text-sm text-ink-400">{postData.date}</span>
+              <span className="w-1 h-1 rounded-full bg-ink-300" />
+              <span className="text-sm text-ink-400">{postData.readTime}</span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-900 mb-6 leading-[1.1] tracking-tight">
               {postData.title}
-            </li>
-          </ol>
-        </nav>
+            </h1>
+            <p className="text-lg sm:text-xl text-ink-500 leading-relaxed max-w-3xl">
+              {postData.excerpt}
+            </p>
 
-        {/* Post Header */}
-        <header className="mb-12">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
-              {postData.category}
-            </span>
-            <span className="text-gray-500 text-sm">{postData.date}</span>
-            <span className="w-1 h-1 bg-gray-400 rounded-full"></span>
-            <span className="text-gray-500 text-sm">{postData.readTime}</span>
+            {/* Author info */}
+            <div className="flex items-center gap-4 mt-8 pt-6 border-t border-ink-100">
+              <img
+                src={postData.authorImage}
+                alt={postData.author}
+                className="w-12 h-12 rounded-full object-cover ring-2 ring-ink-100 animate-scale-in"
+              />
+              <div>
+                <p className="text-sm font-semibold text-ink-900">{postData.author}</p>
+                <p className="text-xs text-ink-400">Staff Writer</p>
+              </div>
+            </div>
+          </header>
+
+          {/* Featured Image */}
+          <div className="relative aspect-[2/1] sm:aspect-[21/9] rounded-2xl overflow-hidden mb-14 shadow-elevated animate-image-load">
+            <img
+              src={postData.image}
+              alt={postData.title}
+              className="w-full h-full object-cover"
+            />
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-            {postData.title}
-          </h1>
-          <p className="text-xl text-gray-600 leading-relaxed">
-            {postData.excerpt}
-          </p>
-        </header>
 
-        {/* Featured Image */}
-        <div className="w-full h-64 sm:h-80 lg:h-96 rounded-2xl overflow-hidden mb-12 shadow-lg">
-          <img
-            src={postData.image}
-            alt={postData.title}
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        {/* Post Content */}
-        <div className="prose prose-lg max-w-none">
-          <div className="prose-headings:text-gray-900 prose-headings:font-bold prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-gray-600 prose-p:leading-relaxed prose-p:mb-6 prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-800 prose-code:bg-gray-100 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-pre:bg-gray-900 prose-pre:p-4 prose-pre:rounded-lg prose-pre:overflow-x-auto prose-ul:text-gray-600 prose-ol:text-gray-600 prose-li:mb-2">
+          {/* Post Content */}
+          <div className="prose-article animate-fade-in-up animate-delay-150">
             <Content content={postData.content} />
           </div>
-        </div>
 
-        {/* Tags */}
-        <div className="mt-12 pt-8 border-t border-gray-200">
-          <div className="flex flex-wrap gap-2">
-            {postData.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm hover:bg-blue-100 hover:text-blue-700 transition-colors cursor-pointer"
+          {/* Tags */}
+          <div className="mt-14 pt-8 border-t border-ink-100 animate-fade-in-up animate-delay-200">
+            <div className="flex flex-wrap gap-2">
+              {postData.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="tag-default cursor-pointer press-effect"
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Navigation */}
+          <div className="mt-10 pt-8 border-t border-ink-100 animate-fade-in-up animate-delay-250">
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+              <Link
+                href="/blog"
+                className="btn-ghost gap-2 group"
               >
-                #{tag}
-              </span>
-            ))}
+                <svg className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform duration-300 ease-smooth" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                </svg>
+                Back to articles
+              </Link>
+              <BackToTop />
+            </div>
+          </div>
+
+          {/* Share Buttons */}
+          <div className="mt-10 pt-8 border-t border-ink-100 animate-fade-in-up animate-delay-300">
+            <ShareButtons title={postData.title} slug={postData.slug} />
+          </div>
+
+          {/* Related Posts */}
+          <div className="animate-fade-in-up animate-delay-350">
+            <RelatedPosts currentPost={postData} />
           </div>
         </div>
-
-        {/* Navigation */}
-        <div className="mt-12 pt-8 border-t border-gray-200">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <Link
-              href="/blog"
-              className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium transition-colors"
-            >
-              <svg className="mr-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              Back to all posts
-            </Link>
-            <BackToTop />
-          </div>
-        </div>
-
-        {/* Share Buttons */}
-        <div className="mt-8 pt-8 border-t border-gray-200">
-          <ShareButtons title={postData.title} slug={postData.slug} />
-        </div>
-
-        {/* Related Posts */}
-        <RelatedPosts currentPost={postData} />
-      </div>
       </article>
     </>
   )
@@ -158,7 +162,6 @@ export default function BlogPostPage({ params }: Props) {
 
 // Simple content renderer - in a real app, you'd use a markdown parser
 function Content({ content }: { content: string }) {
-  // Convert markdown-like content to HTML
   const lines = content.split('\n')
   const elements: React.ReactElement[] = []
   let inCodeBlock = false
@@ -171,17 +174,15 @@ function Content({ content }: { content: string }) {
     // Handle code blocks
     if (trimmedLine.startsWith('```')) {
       if (inCodeBlock) {
-        // End code block
         elements.push(
-          <pre key={`code-${index}`} className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-6">
-            <code className="text-sm font-mono">{codeContent.trim()}</code>
+          <pre key={`code-${index}`}>
+            <code>{codeContent.trim()}</code>
           </pre>
         )
         inCodeBlock = false
         codeContent = ''
         language = ''
       } else {
-        // Start code block
         inCodeBlock = true
         language = trimmedLine.slice(3)
       }
@@ -196,29 +197,23 @@ function Content({ content }: { content: string }) {
     // Handle headers
     if (trimmedLine.startsWith('## ')) {
       elements.push(
-        <h2 key={index} className="text-2xl font-bold text-gray-900 mt-12 mb-4">
-          {trimmedLine.slice(3)}
-        </h2>
+        <h2 key={index}>{trimmedLine.slice(3)}</h2>
       )
       return
     }
 
     if (trimmedLine.startsWith('### ')) {
       elements.push(
-        <h3 key={index} className="text-xl font-bold text-gray-900 mt-8 mb-3">
-          {trimmedLine.slice(4)}
-        </h3>
+        <h3 key={index}>{trimmedLine.slice(4)}</h3>
       )
       return
     }
 
-    // Handle numbered lists (simple implementation)
+    // Handle numbered lists
     if (/^\d+\./.test(trimmedLine)) {
       const content = trimmedLine.replace(/^\d+\.\s*/, '')
       elements.push(
-        <li key={index} className="text-gray-600 mb-2 ml-6 list-decimal">
-          {content}
-        </li>
+        <li key={index} className="ml-6 list-decimal">{content}</li>
       )
       return
     }
@@ -226,9 +221,7 @@ function Content({ content }: { content: string }) {
     // Handle bullet points
     if (trimmedLine.startsWith('- ')) {
       elements.push(
-        <li key={index} className="text-gray-600 mb-2 ml-6 list-disc">
-          {trimmedLine.slice(2)}
-        </li>
+        <li key={index} className="ml-6 list-disc">{trimmedLine.slice(2)}</li>
       )
       return
     }
@@ -241,7 +234,7 @@ function Content({ content }: { content: string }) {
         const code = match.slice(1, -1)
         processedLine = processedLine.replace(
           match,
-          `<code class="bg-gray-100 px-1 py-0.5 rounded text-sm font-mono text-gray-800">${code}</code>`
+          `<code>${code}</code>`
         )
       })
     }
@@ -254,7 +247,6 @@ function Content({ content }: { content: string }) {
       elements.push(
         <p
           key={index}
-          className="text-gray-600 leading-relaxed mb-6"
           dangerouslySetInnerHTML={{ __html: processedLine }}
         />
       )

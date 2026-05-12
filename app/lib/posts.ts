@@ -8,6 +8,9 @@ export interface Post {
   date: string
   readTime: string
   featured: boolean
+  breaking: boolean
+  author: string
+  authorImage: string
   tags: string[]
   image: string
 }
@@ -15,250 +18,385 @@ export interface Post {
 const posts: Post[] = [
   {
     id: '1',
-    slug: 'getting-started-with-nextjs',
-    title: 'Getting Started with Next.js',
-    excerpt: 'Learn how to build modern web applications with Next.js, the React framework for production.',
+    slug: 'tech-giants-unveil-ai-breakthrough',
+    title: 'Tech Giants Unveil Revolutionary AI Breakthrough in Healthcare',
+    excerpt: 'Major technology companies announce a groundbreaking AI system capable of detecting early-stage diseases with 99% accuracy, revolutionizing preventive healthcare.',
     content: `
-Next.js is a powerful React framework that enables you to build fast, user-friendly web applications. It comes with built-in features like server-side rendering, static site generation, and API routes.
+In a landmark announcement today, leading technology companies revealed a revolutionary artificial intelligence system that promises to transform the healthcare industry. The new AI platform, developed through a collaborative effort between major tech firms and medical institutions, has demonstrated unprecedented accuracy in detecting early-stage diseases.
 
-## Why Next.js?
+## Breakthrough Capabilities
 
-Next.js provides an excellent developer experience with features like:
-- Automatic routing based on file system
-- Server-side rendering and static generation
-- Built-in CSS and Sass support
-- API routes for backend functionality
-- Fast refresh for instant feedback
+The AI system utilizes advanced machine learning algorithms trained on millions of medical records, imaging data, and clinical studies. Key features include:
 
-## Getting Started
+1. **Early Detection**: Identifies diseases up to 18 months before traditional diagnostic methods
+2. **Multi-Disease Screening**: Capable of detecting over 50 different conditions simultaneously
+3. **99% Accuracy Rate**: Outperforms human specialists in clinical trials
+4. **Real-Time Analysis**: Processes patient data in seconds
 
-To create a new Next.js application, run:
+## Healthcare Revolution
 
-\`\`\`bash
-npx create-next-app@latest my-app
-\`\`\`
+Medical experts are calling this development a "paradigm shift" in preventive medicine. The system is expected to:
 
-This will set up everything you need to start building your application.
+- Reduce healthcare costs by 40%
+- Save millions of lives through early intervention
+- Democratize access to specialist-level diagnostics
+- Enable personalized treatment plans
+
+## Rollout Timeline
+
+The technology will be deployed in partnership with 500 hospitals worldwide starting next quarter, with full commercial availability expected by 2025.
     `,
-    category: 'Development',
-    date: 'May 5, 2024',
-    readTime: '5 min read',
+    category: 'Technology',
+    date: 'May 9, 2026',
+    readTime: '4 min read',
     featured: true,
-    tags: ['Next.js', 'React', 'Web Development'],
-    image: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80'
+    breaking: true,
+    author: 'Sarah Chen',
+    authorImage: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80',
+    tags: ['AI', 'Healthcare', 'Technology'],
+    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80'
   },
   {
     id: '2',
-    slug: 'mastering-tailwind-css',
-    title: 'Mastering Tailwind CSS',
-    excerpt: 'Discover how to create beautiful, responsive designs quickly with utility-first CSS.',
+    slug: 'global-climate-summit-reaches-historic-agreement',
+    title: 'Global Climate Summit Reaches Historic Agreement on Carbon Emissions',
+    excerpt: 'World leaders commit to aggressive carbon reduction targets, marking a turning point in the fight against climate change.',
     content: `
-Tailwind CSS is a utility-first CSS framework that allows you to build custom designs without ever leaving your HTML. It provides low-level utility classes that let you build completely custom designs.
+In an unprecedented display of international cooperation, world leaders gathered at the Global Climate Summit have reached a historic agreement that experts say could be the turning point in addressing climate change.
 
-## The Utility-First Approach
+## Key Commitments
 
-Instead of writing custom CSS, you use pre-defined utility classes:
+The agreement includes several groundbreaking provisions:
 
-\`\`\`html
-<div class="bg-blue-500 text-white p-4 rounded-lg">
-  This is a styled div
-</div>
-\`\`\`
+- **50% Carbon Reduction by 2030**: All 195 participating nations commit to halving emissions
+- **$2 Trillion Green Fund**: New financing mechanism for developing nations
+- **Renewable Energy Mandate**: 80% renewable energy target by 2040
+- **Carbon Border Tax**: New mechanism to prevent carbon leakage
 
-## Customization
+## Economic Impact
 
-Tailwind is highly customizable. You can configure colors, fonts, spacing, and more in your tailwind.config.js file.
+Economists project the agreement will:
 
-## Responsive Design
+- Create 30 million green jobs globally
+- Accelerate clean technology innovation
+- Redirect $15 trillion in investment over the next decade
+- Establish carbon pricing as the new economic standard
 
-Creating responsive designs is easy with Tailwind's responsive modifiers:
+## Implementation Plan
 
-\`\`\`html
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-  <!-- Responsive grid -->
-</div>
-\`\`\`
+Countries must submit detailed implementation plans within 90 days, with quarterly progress reviews beginning next year.
     `,
-    category: 'Design',
-    date: 'May 3, 2024',
-    readTime: '4 min read',
+    category: 'World',
+    date: 'May 8, 2026',
+    readTime: '5 min read',
     featured: true,
-    tags: ['CSS', 'Tailwind', 'Design'],
-    image: 'https://images.unsplash.com/photo-1587620962725-abab7fe55159?w=800&q=80'
+    breaking: false,
+    author: 'Michael Torres',
+    authorImage: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80',
+    tags: ['Climate', 'Environment', 'Politics'],
+    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80'
   },
   {
     id: '3',
-    slug: 'the-art-of-minimalism',
-    title: 'The Art of Minimalism in Web Design',
-    excerpt: 'Explore how minimalist design principles can improve user experience and create elegant websites.',
+    slug: 'space-exploration-milestone-mars-mission',
+    title: 'First Human Mars Mission Successfully Launches, Marking New Era in Space Exploration',
+    excerpt: 'International crew of six astronauts begins historic journey to Mars, with landing scheduled for 2027.',
     content: `
-Minimalism in web design is about stripping away the unnecessary while preserving what's essential. It's not about having less for the sake of it, but about having exactly what you need.
+Humanity's greatest space exploration achievement to date launched successfully today as the Mars Pioneer mission blasted off from Kennedy Space Center, carrying an international crew of six astronauts on an unprecedented journey to the Red Planet.
 
-## Key Principles
+## Mission Details
 
-1. **Whitespace**: Give your content room to breathe
-2. **Typography**: Use clear, readable fonts
-3. **Color**: Limit your palette to essential colors
-4. **Content**: Focus on quality over quantity
+The Mars Pioneer represents the culmination of decades of international cooperation:
 
-## Benefits
+- **Crew Composition**: 2 Americans, 2 Europeans, 1 Japanese, 1 Indian astronaut
+- **Journey Duration**: 9 months to reach Mars orbit
+- **Stay Duration**: 18-month surface mission
+- **Return Trip**: Scheduled for late 2028
 
-- Faster load times
-- Better mobile experience
-- Improved readability
-- Clearer communication
+## Revolutionary Technology
 
-## The 60-30-10 Rule
+The spacecraft features cutting-edge innovations:
 
-A popular approach to color distribution:
-- 60% dominant/neutral color
-- 30% secondary color
-- 10% accent color
+- Advanced life support systems recycling 98% of all resources
+- Nuclear propulsion reducing travel time by 40%
+- AI-assisted navigation and hazard detection
+- 3D printing capabilities for on-site construction
 
-This creates visual harmony while maintaining interest.
+## Scientific Objectives
+
+The mission aims to:
+
+1. Establish permanent human presence on Mars
+2. Search for signs of past or present life
+3. Test in-situ resource utilization
+4. Prepare for future colonization efforts
+
+## Global Celebration
+
+Over 2 billion people watched the launch live, making it the most-watched event in human history.
     `,
-    category: 'Design',
-    date: 'May 1, 2024',
+    category: 'Science',
+    date: 'May 7, 2026',
     readTime: '6 min read',
     featured: true,
-    tags: ['Minimalism', 'Design', 'UX'],
-    image: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=800&q=80'
+    breaking: true,
+    author: 'Dr. Emily Watson',
+    authorImage: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80',
+    tags: ['Space', 'Mars', 'Science'],
+    image: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&q=80'
   },
   {
     id: '4',
-    slug: 'building-accessible-websites',
-    title: 'Building Accessible Websites',
-    excerpt: 'Learn the fundamentals of web accessibility and how to make your sites usable by everyone.',
+    slug: 'cryptocurrency-market-surges-to-new-heights',
+    title: 'Cryptocurrency Market Surges to $5 Trillion as Institutional Adoption Accelerates',
+    excerpt: 'Bitcoin and major cryptocurrencies reach all-time highs following major corporate treasury adoption announcements.',
     content: `
-Web accessibility ensures that websites are usable by people of all abilities and disabilities. It's not just a nice-to-have—it's essential for creating inclusive web experiences.
+The cryptocurrency market has officially crossed the $5 trillion mark for the first time in history, as major corporations and financial institutions accelerate their adoption of digital assets.
 
-## Core Principles
+## Market Leaders
 
-The WCAG guidelines are organized around four principles:
+- **Bitcoin**: Surpassed $150,000 per coin
+- **Ethereum**: Reached $12,000 with DeFi expansion
+- **Solana**: Gained 300% following enterprise partnerships
+- **Total Market Cap**: $5.2 trillion globally
 
-1. **Perceivable**: Information must be presentable in ways users can perceive
-2. **Operable**: Interface components must be operable by all users
-3. **Understandable**: Information and UI operation must be understandable
-4. **Robust**: Content must work with current and future assistive technologies
+## Institutional Adoption
 
-## Practical Tips
+Major developments driving the surge:
 
-- Use semantic HTML elements
-- Provide alt text for images
-- Ensure sufficient color contrast
-- Support keyboard navigation
-- Use ARIA labels where needed
+1. **Fortune 500 Treasury Holdings**: 50 companies now hold Bitcoin
+2. **ETF Inflows**: $50 billion in new institutional investment this quarter
+3. **Central Bank Digital Currencies**: 87 countries now developing CBDCs
+4. **Payment Integration**: Major retailers accepting crypto payments
 
-## Testing
+## Regulatory Progress
 
-Regular testing with screen readers and keyboard-only navigation helps ensure your site is truly accessible.
+The U.S. Securities and Exchange Commission approved:
+
+- Spot Bitcoin and Ethereum ETFs
+- Clear tax guidelines for crypto transactions
+- Framework for stablecoin regulation
+- Guidelines for DeFi protocols
+
+## Expert Analysis
+
+Analysts predict continued growth as traditional finance and cryptocurrency markets converge, with projections of $10 trillion market cap by 2027.
     `,
-    category: 'Development',
-    date: 'April 28, 2024',
-    readTime: '7 min read',
+    category: 'Business',
+    date: 'May 6, 2026',
+    readTime: '4 min read',
     featured: false,
-    tags: ['Accessibility', 'A11y', 'Web Development'],
-    image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=800&q=80'
+    breaking: false,
+    author: 'James Liu',
+    authorImage: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80',
+    tags: ['Crypto', 'Bitcoin', 'Finance'],
+    image: 'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=800&q=80'
   },
   {
     id: '5',
-    slug: 'typescript-best-practices',
-    title: 'TypeScript Best Practices',
-    excerpt: 'Improve your TypeScript code with these proven patterns and techniques.',
+    slug: 'olympic-games-record-breaking-opening',
+    title: 'Olympic Games Open with Spectacular Ceremony, Multiple World Records Already Broken',
+    excerpt: 'The 2026 Summer Olympics begin in Los Angeles with stunning ceremony and early record-breaking performances.',
     content: `
-TypeScript adds static type checking to JavaScript, helping you catch errors early and write more maintainable code.
+The 2026 Summer Olympic Games officially opened last night in Los Angeles with a breathtaking ceremony that celebrated both athletic achievement and human unity, while competition has already begun with several world records shattered in preliminary rounds.
 
-## Essential Practices
+## Opening Ceremony Highlights
 
-1. **Enable Strict Mode**: Always use strict mode for maximum type safety
-2. **Use Type Inference**: Let TypeScript infer types when possible
-3. **Define Interfaces**: Create clear contracts for your data structures
-4. **Avoid Any**: Use unknown instead of any for better type safety
+The three-hour spectacle featured:
 
-## Advanced Patterns
+- 85,000 spectators at the newly renovated LA Memorial Coliseum
+- Drone light show with 50,000 synchronized units
+- Performance by global music superstars
+- Parade of 206 nations with 11,000 athletes
+- First-ever zero-carbon Olympic opening ceremony
 
-- Generics for reusable components
-- Union types for flexible APIs
-- Utility types for common transformations
-- Type guards for runtime type checking
+## Early Record Breakers
 
-## Configuration
+Competition started with historic performances:
 
-A good tsconfig.json is essential:
+1. **Swimming**: New world record in men's 100m freestyle (45.92 seconds)
+2. **Weightlifting**: Women's 76kg category record shattered by 8kg
+3. **Archery**: Perfect score achieved in team competition
+4. **Track Cycling**: Team pursuit record broken by 2.3 seconds
 
-\`\`\`json
-{
-  "compilerOptions": {
-    "strict": true,
-    "noImplicitAny": true,
-    "strictNullChecks": true
-  }
-}
-\`\`\`
+## New Sports Debut
+
+This year's Olympics feature four new medal events:
+
+- Breaking (breakdancing)
+- Sport climbing (combined)
+- Skateboarding (street and park)
+- Surfing (shortboard)
+
+## Medal Predictions
+
+Experts project close competition between the United States, China, and Great Britain for the overall medal count.
     `,
-    category: 'Development',
-    date: 'April 25, 2024',
+    category: 'Sports',
+    date: 'May 5, 2026',
     readTime: '5 min read',
     featured: false,
-    tags: ['TypeScript', 'JavaScript', 'Programming'],
-    image: 'https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800&q=80'
+    breaking: false,
+    author: 'Maria Rodriguez',
+    authorImage: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80',
+    tags: ['Olympics', 'Sports', 'Records'],
+    image: 'https://images.unsplash.com/photo-1461896836934- voices-d5ed9sda4e5e9e7c4b0b3?w=800&q=80'
   },
   {
     id: '6',
-    slug: 'modern-css-features',
-    title: 'Modern CSS Features You Should Know',
-    excerpt: 'Stay up to date with the latest CSS features that can improve your styling workflow.',
+    slug: 'revolutionary-battery-technology-announced',
+    title: 'Revolutionary Battery Technology Promises 1000-Mile Electric Vehicle Range',
+    excerpt: 'New solid-state battery breakthrough could eliminate range anxiety and accelerate EV adoption worldwide.',
     content: `
-CSS has evolved significantly in recent years. Here are some modern features that can enhance your styling capabilities.
+A major breakthrough in battery technology announced today promises to revolutionize the electric vehicle industry by delivering 1,000 miles of range on a single charge, potentially eliminating the primary barrier to widespread EV adoption.
 
-## CSS Grid and Flexbox
+## The Breakthrough
 
-Master these layout systems for responsive designs:
+Researchers at the Energy Innovation Institute unveiled:
 
-\`\`\`css
-.container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
-}
-\`\`\`
+- **Solid-State Design**: Eliminates liquid electrolyte fire risks
+- **Silicon Nanowire Anode**: 10x energy density improvement
+- **5-Minute Charging**: 0-80% charge in under 5 minutes
+- **15-Year Lifespan**: Minimal degradation over time
+- **-40°C to 60°C Operation**: Extreme temperature resilience
 
-## CSS Custom Properties
+## Industry Impact
 
-Variables in CSS for easier theming:
+Major automakers have already announced partnerships:
 
-\`\`\`css
-:root {
-  --primary-color: #3b82f6;
-  --spacing: 1rem;
-}
-\`\`\`
+- Tesla: Integration into 2027 Model lineup
+- Toyota: Plans for hydrogen-battery hybrid systems
+- Volkswagen: €20 billion investment in new factories
+- Chinese manufacturers: Mass production beginning Q1 2027
 
-## Container Queries
+## Environmental Benefits
 
-Responsive design based on container size rather than viewport:
+The new batteries will:
 
-\`\`\`css
-@container (min-width: 400px) {
-  .card {
-    display: flex;
-  }
-}
-\`\`\`
+- Reduce EV costs by 40% at scale
+- Eliminate cobalt and nickel requirements
+- Enable 100% recyclable battery packs
+- Support grid-scale energy storage solutions
 
-## Other Features
+## Consumer Timeline
 
-- :has() selector for parent selection
-- aspect-ratio property
-- gap property for flexbox
-- CSS nesting
+First vehicles with 1000-mile range expected to hit dealerships by mid-2027, with prices comparable to current gas-powered vehicles.
     `,
-    category: 'Design',
-    date: 'April 22, 2024',
+    category: 'Technology',
+    date: 'May 4, 2026',
+    readTime: '4 min read',
+    featured: false,
+    breaking: false,
+    author: 'David Kim',
+    authorImage: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80',
+    tags: ['EV', 'Battery', 'Clean Energy'],
+    image: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=800&q=80'
+  },
+  {
+    id: '7',
+    slug: 'universal-basic-income-pilot-shows-promising-results',
+    title: 'Universal Basic Income Pilot Shows Promising Results in Multiple Countries',
+    excerpt: 'Three-year study reveals UBI participants show improved health outcomes, educational attainment, and entrepreneurial activity.',
+    content: `
+Comprehensive results from the largest Universal Basic Income pilot program to date have been released, showing significant positive impacts on participant well-being, economic security, and community development across 12 countries.
+
+## Study Findings
+
+The $500 million study tracked 100,000 participants receiving $1,000 monthly:
+
+**Health Outcomes:**
+- 35% reduction in hospital visits
+- 42% decrease in reported stress levels
+- 28% improvement in mental health scores
+- 50% reduction in food insecurity
+
+**Economic Impact:**
+- 45% increase in entrepreneurship
+- 30% more time spent in education/training
+- 25% increase in charitable giving
+- 60% improvement in housing stability
+
+## Participant Stories
+
+Case studies reveal transformative impacts:
+
+- Single parents able to pursue career training
+- Artists and creatives dedicating time to their craft
+- Small business owners expanding operations
+- Students completing degrees without debt
+
+## Policy Implications
+
+Governments are now considering:
+
+- Nationwide UBI programs
+- Integration with existing social services
+- Technology-sector taxation to fund programs
+- Regional pilot expansions
+
+## Economic Modeling
+
+Economists estimate a $1,000/month UBI would cost 12% of GDP but generate 15% in economic stimulus through increased spending and productivity.
+    `,
+    category: 'World',
+    date: 'May 3, 2026',
     readTime: '6 min read',
     featured: false,
-    tags: ['CSS', 'Web Design', 'Frontend'],
-    image: 'https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?w=800&q=80'
+    breaking: false,
+    author: 'Lisa Anderson',
+    authorImage: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80',
+    tags: ['UBI', 'Economy', 'Social Policy'],
+    image: 'https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=800&q=80'
+  },
+  {
+    id: '8',
+    slug: 'quantum-computing-breakthrough-commercial-applications',
+    title: 'Quantum Computing Breakthrough Brings Commercial Applications Within Reach',
+    excerpt: 'Scientists achieve quantum advantage in drug discovery and financial modeling, with practical applications expected within two years.',
+    content: `
+Scientists at leading quantum computing research centers have achieved a significant milestone in practical quantum computing, demonstrating quantum advantage in real-world applications including drug discovery and complex financial modeling.
+
+## Quantum Achievement
+
+The breakthrough centers on:
+
+- **Error Correction**: 99.9% accuracy in quantum calculations
+- **Stable Qubits**: 10,000+ stable quantum bits maintained for hours
+- **Room Temperature Operation**: New materials eliminate extreme cooling requirements
+- **Cloud Integration**: Quantum systems accessible via standard APIs
+
+## Commercial Applications
+
+Immediate use cases showing quantum advantage:
+
+1. **Pharmaceutical Research**: Drug discovery accelerated from years to months
+2. **Financial Optimization**: Portfolio optimization 1000x faster
+3. **Climate Modeling**: Weather prediction accuracy increased 85%
+4. **Supply Chain**: Global logistics optimized in real-time
+5. **Cryptography**: Unbreakable quantum encryption deployed
+
+## Industry Partnerships
+
+Major companies investing in quantum transition:
+
+- **IBM**: $5 billion quantum cloud infrastructure
+- **Google**: Quantum AI integration across services
+- **JPMorgan**: Quantum trading algorithms in production
+- **Pfizer**: Quantum drug discovery platform operational
+
+## Timeline
+
+Commercial quantum advantage expected across multiple sectors by 2028, with consumer applications following by 2030.
+    `,
+    category: 'Technology',
+    date: 'May 2, 2026',
+    readTime: '5 min read',
+    featured: false,
+    breaking: false,
+    author: 'Dr. Alan Foster',
+    authorImage: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80',
+    tags: ['Quantum', 'Computing', 'Science'],
+    image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800&q=80'
   }
 ]
 
@@ -287,4 +425,14 @@ export function getPostsByCategory(category: string): Post[] {
 export function getAllCategories(): string[] {
   const categories = new Set(posts.map(post => post.category))
   return Array.from(categories)
+}
+
+export function getBreakingNews(): Post[] {
+  return posts.filter(post => post.breaking)
+}
+
+export function getLatestPosts(limit: number = 6): Post[] {
+  return posts
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, limit)
 }
